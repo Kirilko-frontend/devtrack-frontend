@@ -13,6 +13,7 @@ import Logo from './Logo';
 import Dropdown from './Dropdown';
 import Textarea from './Textarea';
 import FormField from './FormField';
+import PageMeta from './PageMeta';
 
 export {
   Input,
@@ -30,6 +31,7 @@ export {
   Dropdown,
   Textarea,
   FormField,
+  PageMeta,
 };
 
 export type { DropdownItem } from './Dropdown';
