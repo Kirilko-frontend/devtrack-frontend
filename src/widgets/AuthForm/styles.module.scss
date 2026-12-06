@@ -143,3 +143,28 @@
     transform: translateY(0.75rem);
   }
 }
+
+// Phone: no inner card (AuthLayout already draws one), content sized by the screen.
+@include respond-down(sm) {
+  .auth-form {
+    gap: 2.5rem;
+
+    width: 100%;
+    height: auto;
+    padding: 0;
+
+    border: 0;
+    background: none;
+    box-shadow: none;
+  }
+
+  .auth-form__title {
+    font-size: var(--font-size-xl);
+  }
+
+  .auth-form__form {
+    gap: 1.25rem;
+
+    width: 100%;
+  }
+}

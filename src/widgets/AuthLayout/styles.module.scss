@@ -191,3 +191,34 @@
     padding: 2rem 1rem;
   }
 }
+
+// Phone: the card fills the screen and grows with the form instead of a fixed 45rem
+// box that cut fields off on short screens.
+@include respond-down(sm) {
+  .auth-layout {
+    justify-content: flex-start;
+
+    min-height: 100dvh;
+    padding: calc(0.75rem + env(safe-area-inset-top)) 0.75rem
+      calc(0.75rem + env(safe-area-inset-bottom));
+  }
+
+  .auth-layout__wrapper {
+    flex: 1;
+
+    height: auto;
+
+    border-radius: var(--radius-xl);
+  }
+
+  .auth-layout__content {
+    padding: 1.5rem 1.25rem;
+
+    // Pages wrap the form in shrink-to-fit flex boxes (page > body > form);
+    // stretch them so the form takes the card width instead of its 25rem desktop size.
+    > *,
+    > * > * {
+      width: 100%;
+    }
+  }
+}
