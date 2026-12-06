@@ -161,6 +161,19 @@
   }
 }
 
+// Below a breakpoint. 0.02px keeps it from overlapping respond-up at the exact width.
+@mixin respond-down($key) {
+  $size: map-get($breakpoints, $key);
+
+  @if $size {
+    @media (max-width: ($size - 0.02px)) {
+      @content;
+    }
+  } @else {
+    @warn "Нет такого брейкпоинта: #{$key}";
+  }
+}
+
 // Card that lifts on hover and shows a soft glow following the cursor.
 // The cursor position comes from handleSpotlightMove (shared/utils/spotlight.ts).
 @mixin spotlight {
