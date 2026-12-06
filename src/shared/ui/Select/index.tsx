@@ -1,5 +1,5 @@
-import { ChevronDown, Plus } from 'lucide-react';
-import { useState } from 'react';
+import { Check, ChevronDown, Plus, X } from 'lucide-react';
+import { useEffect, useRef, useState } from 'react';
 import type { ReactNode } from 'react';
 
 import styles from './styles.module.scss';
@@ -20,6 +20,10 @@ interface IProps<T extends string> {
   className?: string;
   disabled?: boolean;
   placement?: 'top' | 'bottom';
+  // Form variant: stretches to the container and matches Input height/typography.
+  isFullWidth?: boolean;
+  isInvalid?: boolean;
+  id?: string;
   action?: {
     label: string;
     onClick: (value: string) => void | Promise<void>;
@@ -35,11 +39,34 @@ function Select<T extends string>({
   className,
   disabled = false,
   placement = 'bottom',
+  isFullWidth = false,
+  isInvalid = false,
+  id,
   action,
 }: IProps<T>) {
   const [isOpen, setIsOpen] = useState(false);
   const [isAdding, setIsAdding] = useState(false);
   const [actionName, setActionName] = useState<string>('');
+  const rootRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    if (!isOpen) {
+      return;
+    }
+
+    const handlePointerDown = (event: MouseEvent) => {
+      if (!rootRef.current?.contains(event.target as Node)) {
+        setIsOpen(false);
+      }
+    };
+
+    // Capture phase: Modal stops mousedown propagation inside the dialog.
+    document.addEventListener('mousedown', handlePointerDown, true);
+
+    return () => {
+      document.removeEventListener('mousedown', handlePointerDown, true);
+    };
+  }, [isOpen]);
 
   const selectedOption = options.find((option) => option.value === value);
 
@@ -75,37 +102,83 @@ function Select<T extends string>({
   };
 
   return (
-    <div className={`${styles['select']} ${className ?? ''}`}>
+    <div
+      ref={rootRef}
+      onKeyDown={(event) => {
+        // Close the list first; stopping propagation keeps a parent Modal open.
+        if (event.key === 'Escape' && isOpen) {
+          event.stopPropagation();
+          setIsOpen(false);
+        }
+      }}
+      className={`${styles['select']} ${isFullWidth ? styles['select--full'] : ''} ${
+        isInvalid ? styles['select--invalid'] : ''
+      } ${className ?? ''}`}
+    >
       {isAdding ? (
         <div className={styles['select__adding']}>
           <Input
             className={styles['select__adding-input']}
             value={actionName}
             onChange={(e) => setActionName(e.target.value)}
+            onKeyDown={(event) => {
+              // Enter would submit the surrounding form instead of adding the item.
+              if (event.key === 'Enter') {
+                event.preventDefault();
+                void handleAddClick();
+              }
+
+              if (event.key === 'Escape') {
+                event.stopPropagation();
+                handleCanel();
+              }
+            }}
+            placeholder={action?.label}
+            autoFocus
           />
           <div className={styles['select__adding-actions']}>
             <Button
               className={styles['select__adding-action']}
               onClick={handleAddClick}
               type="button"
+              variant="accent"
+              disabled={!actionName.trim()}
+              aria-label="Add"
+              title="Add"
             >
-              Add
+              <Check size={16} />
             </Button>
-            <Button className={styles['select__adding-action']} onClick={handleCanel} type="button">
-              Cancel
+            <Button
+              className={styles['select__adding-action']}
+              onClick={handleCanel}
+              type="button"
+              aria-label="Cancel"
+              title="Cancel"
+            >
+              <X size={16} />
             </Button>
           </div>
         </div>
       ) : (
         <button
           className={`${styles['select__trigger']} ${isOpen ? styles['select__trigger--open'] : ''}`}
+          id={id}
           type="button"
           disabled={disabled}
+          aria-haspopup="listbox"
+          aria-expanded={isOpen}
+          aria-invalid={isInvalid || undefined}
           onClick={() => setIsOpen((current) => !current)}
         >
           {icon && <span className={styles['select__icon']}>{icon}</span>}
 
-          <span className={styles['select__value']}>{selectedOption?.label ?? placeholder}</span>
+          <span
+            className={`${styles['select__value']} ${
+              selectedOption ? styles['select__value--selected'] : ''
+            }`}
+          >
+            {selectedOption?.label ?? placeholder}
+          </span>
 
           <ChevronDown className={styles['select__arrow']} size={16} />
         </button>

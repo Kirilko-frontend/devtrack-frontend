@@ -208,8 +208,10 @@
 }
 
 .select__adding-action {
-  width: 5rem;
-  height: 1rem;
+  @include square(2.5rem);
+
+  flex-shrink: 0;
+  padding: 0;
 }
 
 @keyframes select-options-in {
@@ -217,4 +219,67 @@
     opacity: 0;
     transform: translateY(-0.25rem) scale(0.97);
   }
+}
+
+// Form variant (isFullWidth): same box as Input so fields line up in a grid.
+.select--full {
+  width: 100%;
+
+  .select__trigger {
+    width: 100%;
+    padding: 0.75rem 1rem;
+
+    color: rgb(var(--color-white));
+
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-regular);
+    line-height: var(--line-height-md);
+  }
+
+  .select__options {
+    right: 0;
+
+    max-width: none;
+  }
+
+  .select__option {
+    font-size: var(--font-size-sm);
+    white-space: normal;
+  }
+
+  .select__adding {
+    flex-direction: row;
+    align-items: center;
+
+    width: 100%;
+
+    // Input's root wrapper: take the space left by the buttons.
+    > :first-child {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+
+  .select__adding-input {
+    height: auto;
+  }
+
+  .select__adding-actions {
+    flex-shrink: 0;
+  }
+
+  .select__adding-action {
+    // Matches the Input height (0.75rem padding x2 + 1.5 line-height + borders).
+    @include square(3.125rem);
+  }
+}
+
+// Placeholder looks muted even in the form variant.
+.select--full .select__value:not(.select__value--selected) {
+  color: rgb(var(--color-muted));
+  font-weight: var(--font-weight-light);
+}
+
+.select--invalid .select__trigger {
+  border-color: rgb(var(--color-danger), 0.6);
 }
