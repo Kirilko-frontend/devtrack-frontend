@@ -11,6 +11,8 @@ import Skeleton from './Skeleton';
 import AppLoader from './AppLoader';
 import Logo from './Logo';
 import Dropdown from './Dropdown';
+import Textarea from './Textarea';
+import FormField from './FormField';
 
 export {
   Input,
@@ -26,6 +28,8 @@ export {
   AppLoader,
   Logo,
   Dropdown,
+  Textarea,
+  FormField,
 };
 
 export type { DropdownItem } from './Dropdown';

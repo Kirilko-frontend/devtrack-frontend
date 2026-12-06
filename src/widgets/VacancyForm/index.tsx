@@ -3,7 +3,7 @@ import { useState } from 'react';
 import type { Company } from '@/types/company';
 import type { VacancyFormValues } from '@/types/vacancy';
 
-import { ActionButtons, Input, Select } from '@/shared/ui';
+import { ActionButtons, FormField, Input, Select, Textarea } from '@/shared/ui';
 import { vacancyStatusOptions } from '@/shared/constants/vacancies';
 import { vacancySchema } from '@/shared/validation/vacancy';
 
@@ -119,125 +119,119 @@ function VacancyForm({
   };
 
   return (
-    <form className={styles['vacancy-form']} onSubmit={handleSubmit}>
-      <div className={styles['vacancy-form__field']}>
-        <label htmlFor="title">Title</label>
-
+    <form className={styles['vacancy-form']} onSubmit={handleSubmit} noValidate>
+      <FormField
+        className={styles['vacancy-form__wide']}
+        label="Title"
+        htmlFor="vacancy-title"
+        error={errors.title}
+        isRequired
+      >
         <Input
-          id="title"
+          id="vacancy-title"
           value={values.title}
           onChange={(event) => handleChange('title', event.target.value)}
           placeholder="Frontend Developer"
+          aria-invalid={Boolean(errors.title) || undefined}
         />
+      </FormField>
 
-        {errors.title && <span className={styles['vacancy-form__error']}>{errors.title}</span>}
-      </div>
+      <FormField label="Company" htmlFor="vacancy-company" error={errors.companyId} isRequired>
+        <Select
+          id="vacancy-company"
+          value={values.companyId !== null ? String(values.companyId) : ''}
+          options={companyOptions}
+          onChange={(value) => {
+            handleChange('companyId', Number(value));
+          }}
+          placeholder="Select company"
+          isFullWidth
+          isInvalid={Boolean(errors.companyId)}
+          action={{
+            label: 'Add company',
+            onClick: handleCreateCompany,
+          }}
+        />
+      </FormField>
 
-      <div className={styles['vacancy-form__row']}>
-        <div className={styles['vacancy-form__field']}>
-          <label htmlFor="company">Company</label>
+      <FormField label="Status" htmlFor="vacancy-status" error={errors.status}>
+        <Select
+          id="vacancy-status"
+          value={values.status}
+          options={statusOptions}
+          onChange={(value) => handleChange('status', value)}
+          placeholder="Select status"
+          isFullWidth
+          isInvalid={Boolean(errors.status)}
+        />
+      </FormField>
 
-          <Select
-            value={values.companyId !== null ? String(values.companyId) : ''}
-            options={companyOptions}
-            onChange={(value) => {
-              handleChange('companyId', Number(value));
-            }}
-            placeholder="Select company"
-            action={{
-              label: 'Add company',
-              onClick: handleCreateCompany,
-            }}
-          />
-
-          {errors.companyId && (
-            <span className={styles['vacancy-form__error']}>{errors.companyId}</span>
-          )}
-        </div>
-
-        <div className={styles['vacancy-form__field']}>
-          <label htmlFor="status">Status</label>
-
-          <Select
-            value={values.status}
-            options={statusOptions}
-            onChange={(value) => handleChange('status', value)}
-            placeholder="Select status"
-          />
-
-          {errors.status && <span className={styles['vacancy-form__error']}>{errors.status}</span>}
-        </div>
-      </div>
-
-      <div className={styles['vacancy-form__field']}>
-        <label htmlFor="salary">Salary</label>
-
+      <FormField label="Salary" htmlFor="vacancy-salary" error={errors.salary}>
         <Input
-          id="salary"
+          id="vacancy-salary"
           value={values.salary}
           onChange={(event) => handleChange('salary', event.target.value)}
           placeholder="2000-3000 USD"
+          aria-invalid={Boolean(errors.salary) || undefined}
         />
+      </FormField>
 
-        {errors.salary && <span className={styles['vacancy-form__error']}>{errors.salary}</span>}
-      </div>
-
-      <div className={styles['vacancy-form__field']}>
-        <label htmlFor="url">Vacancy URL</label>
-
+      <FormField label="Application date" htmlFor="vacancy-applied-at" error={errors.appliedAt}>
         <Input
-          id="url"
-          value={values.url}
-          onChange={(event) => handleChange('url', event.target.value)}
-          placeholder="https://linkedin.com/jobs/123"
-        />
-
-        {errors.url && <span className={styles['vacancy-form__error']}>{errors.url}</span>}
-      </div>
-
-      <div className={styles['vacancy-form__field']}>
-        <label htmlFor="appliedAt">Application date</label>
-
-        <Input
-          id="appliedAt"
+          id="vacancy-applied-at"
           type="date"
           value={values.appliedAt ?? ''}
           onChange={(event) => handleChange('appliedAt', event.target.value)}
+          aria-invalid={Boolean(errors.appliedAt) || undefined}
         />
+      </FormField>
 
-        {errors.appliedAt && (
-          <span className={styles['vacancy-form__error']}>{errors.appliedAt}</span>
-        )}
-      </div>
+      <FormField
+        className={styles['vacancy-form__wide']}
+        label="Vacancy URL"
+        htmlFor="vacancy-url"
+        error={errors.url}
+      >
+        <Input
+          id="vacancy-url"
+          type="url"
+          value={values.url}
+          onChange={(event) => handleChange('url', event.target.value)}
+          placeholder="https://linkedin.com/jobs/123"
+          aria-invalid={Boolean(errors.url) || undefined}
+        />
+      </FormField>
 
-      <div className={styles['vacancy-form__field']}>
-        <label htmlFor="description">Description</label>
-
-        <textarea
-          id="description"
+      <FormField
+        className={styles['vacancy-form__wide']}
+        label="Description"
+        htmlFor="vacancy-description"
+        error={errors.description}
+      >
+        <Textarea
+          id="vacancy-description"
           value={values.description}
           onChange={(event) => handleChange('description', event.target.value)}
-          placeholder="React + TypeScript position"
+          placeholder="Stack, team, interview process..."
+          isInvalid={Boolean(errors.description)}
         />
-
-        {errors.description && (
-          <span className={styles['vacancy-form__error']}>{errors.description}</span>
-        )}
-      </div>
+      </FormField>
 
       {error && (
-        <p className={styles['vacancy-form__error']} role="alert">
+        <p className={`${styles['vacancy-form__error']} ${styles['vacancy-form__wide']}`} role="alert">
           {error}
         </p>
       )}
 
-      <ActionButtons
-        onCancel={onCancel}
-        isSubmitting={isSubmitting}
-        isSubmitDisabled={isSubmitDisabled}
-        submitText={isEditing ? 'Save Changes' : 'Create Vacancy'}
-        submittingText={isEditing ? 'Saving Changes...' : 'Creating Vacancy...'}
-      />
+      <div className={styles['vacancy-form__wide']}>
+        <ActionButtons
+          onCancel={onCancel}
+          isSubmitting={isSubmitting}
+          isSubmitDisabled={isSubmitDisabled}
+          submitText={isEditing ? 'Save Changes' : 'Create Vacancy'}
+          submittingText={isEditing ? 'Saving Changes...' : 'Creating Vacancy...'}
+        />
+      </div>
     </form>
   );
 }

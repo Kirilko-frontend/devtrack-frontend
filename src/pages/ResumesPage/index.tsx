@@ -70,6 +70,12 @@ function ResumesPage() {
         <Modal
           onClose={closeDialog}
           title={dialog.mode === 'upload' ? 'Upload resume' : 'Edit resume'}
+          description={
+            dialog.mode === 'upload'
+              ? 'Keep each version and link it to the vacancy you sent it to.'
+              : undefined
+          }
+          size="sm"
         >
           <ResumeForm
             key={dialog.mode === 'edit' ? dialog.resume.id : 'upload'}

@@ -1,7 +1,7 @@
 import { useState, type FormEvent } from 'react';
 
 import type { Company, UpdateCompanyData } from '@/types/company';
-import { ActionButtons, Input } from '@/shared/ui';
+import { ActionButtons, FormField, Input } from '@/shared/ui';
 
 import styles from './styles.module.scss';
 
@@ -44,22 +44,27 @@ function CompanyEdit({ company, onSubmit, onCancel }: IProps) {
   };
 
   return (
-    <form className={styles['company-edit']} onSubmit={handleSubmit}>
-      <Input
-        className={styles['company-edit__input']}
-        value={name}
-        onChange={(event) => setName(event.target.value)}
-        placeholder="Enter new company name"
-        disabled={isSubmitting}
-      />
+    <form className={styles['company-edit']} onSubmit={handleSubmit} noValidate>
+      <FormField label="Company name" htmlFor="company-edit-name" isRequired>
+        <Input
+          id="company-edit-name"
+          value={name}
+          onChange={(event) => setName(event.target.value)}
+          placeholder="Acme Inc."
+          disabled={isSubmitting}
+        />
+      </FormField>
 
-      <Input
-        className={styles['company-edit__input']}
-        value={website}
-        onChange={(event) => setWebsite(event.target.value)}
-        placeholder="Enter company website"
-        disabled={isSubmitting}
-      />
+      <FormField label="Website" htmlFor="company-edit-website" hint="Leave empty to remove it.">
+        <Input
+          id="company-edit-website"
+          type="url"
+          value={website}
+          onChange={(event) => setWebsite(event.target.value)}
+          placeholder="https://example.com"
+          disabled={isSubmitting}
+        />
+      </FormField>
 
       <ActionButtons
         onCancel={onCancel}

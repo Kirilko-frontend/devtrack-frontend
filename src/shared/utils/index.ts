@@ -1,6 +1,7 @@
 import { getErrorMessage } from './getErrorMessage';
 import formatDate from './formatDate';
 import formatTime from './formatTime';
+import formatFileSize from './formatFileSize';
 import notify from './notify';
 import handleSpotlightMove from './spotlight';
 import {
@@ -16,6 +17,7 @@ export {
   getErrorMessage,
   formatDate,
   formatTime,
+  formatFileSize,
   notify,
   handleSpotlightMove,
   requestCreate,

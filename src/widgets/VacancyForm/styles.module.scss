@@ -1,19 +1,19 @@
 .vacancy-form {
-  @include flex-column;
-  width: 35rem;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.25rem 1rem;
 
-  border-radius: 2rem;
-  padding: 1.5rem;
-
-  background: var(--gradient-surface-shine);
+  width: 100%;
 }
 
-.vacancy-form__field {
-  @include flex-column;
-  gap: 0.5rem;
-  min-height: 7rem;
+.vacancy-form__wide {
+  grid-column: 1 / -1;
 }
 
-.vacancy-form__row {
-  @include flex-space-between;
+.vacancy-form__error {
+  margin: 0;
+
+  color: rgb(var(--color-danger));
+
+  font-size: var(--font-size-sm);
 }

@@ -1,21 +1,27 @@
-import { useCallback, useEffect, useState } from 'react';
+import { useCallback, useEffect, useId, useRef, useState } from 'react';
 
 import { X } from 'lucide-react';
 
 import { Button } from '@/shared/ui';
 
+import { AUTOFOCUS_SELECTOR, CLOSE_ANIMATION_DURATION } from './config';
 import styles from './styles.module.scss';
+
+type ModalSize = 'sm' | 'md' | 'lg';
 
 interface IProps {
   onClose: () => void;
   title?: string;
+  description?: string;
+  size?: ModalSize;
   children: React.ReactNode;
 }
 
-const CLOSE_ANIMATION_DURATION = 250;
-
-function Modal({ onClose, title, children }: IProps) {
+function Modal({ onClose, title, description, size = 'md', children }: IProps) {
   const [isClosing, setIsClosing] = useState(false);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const titleId = useId();
+  const descriptionId = useId();
 
   const handleClose = useCallback(() => {
     if (isClosing) {
@@ -53,19 +59,45 @@ function Modal({ onClose, title, children }: IProps) {
     };
   }, []);
 
+  // Focus the first field on open and give focus back to the trigger on close,
+  // so keyboard users continue where they were.
+  useEffect(() => {
+    const previouslyFocused = document.activeElement as HTMLElement | null;
+
+    bodyRef.current?.querySelector<HTMLElement>(AUTOFOCUS_SELECTOR)?.focus();
+
+    return () => {
+      previouslyFocused?.focus?.();
+    };
+  }, []);
+
   return (
     <div
       className={`${styles['modal']} ${isClosing ? styles['modal--closing'] : ''}`}
       onMouseDown={handleClose}
     >
       <div
-        className={styles['modal__dialog']}
+        className={`${styles['modal__dialog']} ${styles[`modal__dialog--${size}`]}`}
         role="dialog"
         aria-modal="true"
+        aria-labelledby={title ? titleId : undefined}
+        aria-describedby={description ? descriptionId : undefined}
         onMouseDown={(event) => event.stopPropagation()}
       >
         <div className={styles['modal__header']}>
-          {title && <h2 className={styles['modal__title']}>{title}</h2>}
+          <div className={styles['modal__heading']}>
+            {title && (
+              <h2 className={styles['modal__title']} id={titleId}>
+                {title}
+              </h2>
+            )}
+
+            {description && (
+              <p className={styles['modal__description']} id={descriptionId}>
+                {description}
+              </p>
+            )}
+          </div>
 
           <Button
             className={styles['modal__button']}
@@ -77,7 +109,9 @@ function Modal({ onClose, title, children }: IProps) {
           </Button>
         </div>
 
-        {children}
+        <div className={styles['modal__body']} ref={bodyRef}>
+          {children}
+        </div>
       </div>
     </div>
   );
