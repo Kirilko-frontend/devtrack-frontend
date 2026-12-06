@@ -1,13 +1,8 @@
-# Only the sign-in pages are public; the app itself is behind authentication.
+# The app pages are behind authentication: crawlers are redirected to /login,
+# so they are not blocked here (blocking would also hide their redirect).
+# Utility pages (/forgot-password, /reset-password, 404) carry a noindex meta tag instead.
 User-agent: *
-Allow: /login
-Allow: /register
-Disallow: /dashboard
-Disallow: /companies
-Disallow: /vacancies
-Disallow: /interviews
-Disallow: /resumes
-Disallow: /reset-password
+Allow: /
 Disallow: /api/
 
 Sitemap: https://devtrack-frontend-e0ru.onrender.com/sitemap.xml

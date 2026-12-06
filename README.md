@@ -152,8 +152,8 @@ The first rule proxies API calls through the frontend domain, so the auth cookie
 Only the sign-in pages are public, so SEO covers them and keeps the private app out of search:
 
 - `index.html`: default title, description, Open Graph / Twitter tags with `public/og-image.png` (1200×630), icons and `manifest.webmanifest`. Link previews (Telegram, LinkedIn, X) read these, since scrapers don't run JS.
-- `PageMeta` (`src/shared/ui/PageMeta`): per-route title, description, canonical and `robots`. All pages behind login, `/reset-password`, `/forgot-password` and the 404 page are `noindex`.
-- `public/robots.txt` and `public/sitemap.xml` list the public pages.
+- `PageMeta` (`src/shared/ui/PageMeta`): per-route title, description, canonical and `robots`. `/reset-password`, `/forgot-password` and the 404 page are `noindex`; pages behind login need no tag, since crawlers are redirected to `/login`.
+- `public/robots.txt` keeps crawlers out of `/api/`; `public/sitemap.xml` lists the public pages.
 - Pages are lazy-loaded per route, so the log-in page doesn't download the dashboard charts.
 
 The production URL is hard-coded for absolute links. When the domain changes, update it in `src/shared/ui/PageMeta/config.ts`, `index.html`, `public/robots.txt` and `public/sitemap.xml`.

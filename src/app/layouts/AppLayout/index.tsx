@@ -12,8 +12,9 @@ function AppLayout() {
 
   return (
     <div className={styles['layout']}>
-      {/* Everything behind login is private: titled for the tab, hidden from search. */}
-      <PageMeta title={pageTitles[pathname]} isNoIndex />
+      {/* Private pages: crawlers never get past ProtectedRoute (they land on /login),
+          so no noindex is needed — it only cost Lighthouse SEO points. */}
+      <PageMeta title={pageTitles[pathname]} />
 
       <Sidebar />
 
