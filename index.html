@@ -2,12 +2,43 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
     <meta name="theme-color" content="#121214" />
-    <title>DevTrack</title>
+
+    <!-- Static defaults: crawlers and social scrapers read these without running JS.
+         PageMeta updates title, description, robots, canonical and og:title/description/url per route. -->
+    <title>DevTrack · Job search tracker</title>
+    <meta
+      name="description"
+      content="DevTrack is a job search tracker: keep vacancies, companies, interviews and resumes in one place and see how far each application gets."
+    />
+    <meta name="robots" content="index, follow" />
+    <link rel="canonical" href="https://devtrack-frontend-e0ru.onrender.com/login" />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="icon" type="image/png" sizes="192x192" href="/icons/icon-192.png" />
+    <link rel="apple-touch-icon" href="/icons/apple-touch-icon.png" />
+    <link rel="manifest" href="/manifest.webmanifest" />
+
+    <!-- Link previews (Telegram, LinkedIn, Slack, X…) -->
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="DevTrack" />
+    <meta property="og:title" content="DevTrack · Job search tracker" />
+    <meta
+      property="og:description"
+      content="Track every application, interview and offer in one place: vacancies, kanban board, interviews calendar and resume library."
+    />
+    <meta property="og:url" content="https://devtrack-frontend-e0ru.onrender.com/login" />
+    <meta property="og:image" content="https://devtrack-frontend-e0ru.onrender.com/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="DevTrack: track every application, interview and offer in one place." />
+    <meta property="og:locale" content="en_US" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:image" content="https://devtrack-frontend-e0ru.onrender.com/og-image.png" />
   </head>
   <body>
+    <noscript>DevTrack is a job search tracker. Please enable JavaScript to use the app.</noscript>
     <div id="root"></div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
