@@ -43,11 +43,13 @@ function InterviewsFilters({
           value={type}
           options={interviewTypeFilters}
           onChange={(value) => onTypeChange(value as InterviewTypeFilter)}
+          className={styles['interviews-filters__select']}
         />
         <Select
           value={date}
           options={interviewDateFilters}
           onChange={(value) => onDateChange(value as InterviewDateFilter)}
+          className={styles['interviews-filters__select']}
         />
       </div>
     </div>

@@ -14,3 +14,25 @@
   @include flex-center;
   gap: 0.5rem;
 }
+
+@include respond-down(sm) {
+  .interviews-filters {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .interviews-filters__search {
+    width: 100%;
+    height: auto;
+  }
+
+  .interviews-filters-actions {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .interviews-filters__select {
+    width: 100%;
+  }
+}

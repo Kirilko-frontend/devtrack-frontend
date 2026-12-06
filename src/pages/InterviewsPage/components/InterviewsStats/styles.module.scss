@@ -42,3 +42,22 @@
   line-height: var(--line-height-sm);
 }
 
+@include respond-down(sm) {
+  .interviews-stats {
+    gap: 0.5rem;
+  }
+
+  .interviews-stats__item {
+    gap: 0.25rem;
+
+    padding: 0.75rem;
+  }
+
+  .interviews-stats__label {
+    font-size: var(--font-size-xs);
+  }
+
+  .interviews-stats__value {
+    font-size: var(--font-size-xl);
+  }
+}

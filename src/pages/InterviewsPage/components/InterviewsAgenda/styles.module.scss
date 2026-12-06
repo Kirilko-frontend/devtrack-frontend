@@ -329,3 +329,10 @@
     transform: scale(2.8);
   }
 }
+
+// Touch screens have no hover: keep item actions visible.
+@media (hover: none) {
+  .agenda__item-actions {
+    opacity: 1;
+  }
+}
