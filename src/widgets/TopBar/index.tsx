@@ -151,7 +151,8 @@ function TopBar() {
 
         {user && (
           <Dropdown
-            triggerLabel="Account menu"
+            // The visible initials must be part of the accessible name (WCAG 2.5.3 Label in Name).
+            triggerLabel={`${initials}, account menu`}
             triggerClassName={styles['topbar__account']}
             trigger={
               <>
