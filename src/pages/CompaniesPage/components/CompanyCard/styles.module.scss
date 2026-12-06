@@ -86,3 +86,19 @@
     color: rgb(var(--color-danger));
   }
 }
+
+@include respond-down(sm) {
+  .company-card {
+    height: auto;
+    min-height: 7rem;
+  }
+
+  .company-card__title {
+    padding-right: 4.5rem;
+  }
+
+  .company-card__website {
+    width: auto;
+    max-width: 100%;
+  }
+}

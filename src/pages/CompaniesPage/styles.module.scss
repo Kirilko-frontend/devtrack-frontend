@@ -25,3 +25,24 @@
 
   padding-top: 3.5rem;
 }
+
+@include respond-down(sm) {
+  .companies-page {
+    gap: 0.75rem;
+
+    height: auto;
+    overflow: visible;
+  }
+
+  .companies-page__search-input {
+    width: 100%;
+    height: auto;
+  }
+
+  .companies-page__skeleton {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.75rem;
+
+    padding-top: 0;
+  }
+}
