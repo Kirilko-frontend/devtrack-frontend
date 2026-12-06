@@ -2,7 +2,8 @@ import { useState, type FormEvent } from 'react';
 
 import type { Interview, InterviewType, UpdateInterviewData } from '@/types/interviews';
 
-import { ActionButtons, Input, Select } from '@/shared/ui';
+import { ActionButtons, FormField, Input, Select, Textarea } from '@/shared/ui';
+import { interviewTypeLabels, interviewTypes } from '@/shared/constants/interviews';
 
 import styles from './styles.module.scss';
 
@@ -14,12 +15,10 @@ interface IProps {
   onSubmit: (data: UpdateInterviewData) => Promise<void>;
 }
 
-const interviewTypeOptions: { value: InterviewType; label: string }[] = [
-  { value: 'PHONE', label: 'Phone' },
-  { value: 'HR', label: 'HR' },
-  { value: 'TECHNICAL', label: 'Technical' },
-  { value: 'FINAL', label: 'Final' },
-];
+const interviewTypeOptions = interviewTypes.map((type) => ({
+  value: type,
+  label: interviewTypeLabels[type],
+}));
 
 function toLocalDateTime(value: string) {
   const date = new Date(value);
@@ -76,32 +75,33 @@ function InterviewEditForm({ interview, vacancies, error, onCancel, onSubmit }: 
   }));
 
   return (
-    <form className={styles['interview-edit-form']} onSubmit={handleSubmit}>
-      <div className={styles['interview-edit-form__field']}>
-        <label htmlFor="edit-interview-vacancy">Vacancy</label>
+    <form className={styles['interview-edit-form']} onSubmit={handleSubmit} noValidate>
+      <FormField label="Vacancy" htmlFor="edit-interview-vacancy" isRequired>
         <Select
+          id="edit-interview-vacancy"
           value={vacancyId}
           options={vacancyOptions}
           onChange={setVacancyId}
           placeholder="Select vacancy"
           disabled={isSubmitting}
+          isFullWidth
         />
-      </div>
+      </FormField>
 
       <div className={styles['interview-edit-form__row']}>
-        <div className={styles['interview-edit-form__field']}>
-          <label htmlFor="edit-interview-type">Interview type</label>
+        <FormField label="Interview type" htmlFor="edit-interview-type" isRequired>
           <Select
+            id="edit-interview-type"
             value={interviewType}
             options={interviewTypeOptions}
             onChange={setInterviewType}
             placeholder="Select type"
             disabled={isSubmitting}
+            isFullWidth
           />
-        </div>
+        </FormField>
 
-        <div className={styles['interview-edit-form__field']}>
-          <label htmlFor="edit-interview-date">Date &amp; time</label>
+        <FormField label="Date &amp; time" htmlFor="edit-interview-date" isRequired>
           <Input
             id="edit-interview-date"
             type="datetime-local"
@@ -109,20 +109,18 @@ function InterviewEditForm({ interview, vacancies, error, onCancel, onSubmit }: 
             onChange={(event) => setDate(event.target.value)}
             disabled={isSubmitting}
           />
-        </div>
+        </FormField>
       </div>
 
-      <div className={styles['interview-edit-form__field']}>
-        <label htmlFor="edit-interview-notes">Notes</label>
-        <textarea
+      <FormField label="Notes" htmlFor="edit-interview-notes">
+        <Textarea
           id="edit-interview-notes"
-          className={styles['interview-edit-form__textarea']}
           value={notes}
           onChange={(event) => setNotes(event.target.value)}
           placeholder="Preparation notes, contacts, links..."
           disabled={isSubmitting}
         />
-      </div>
+      </FormField>
 
       {error && (
         <p className={styles['interview-edit-form__error']} role="alert">

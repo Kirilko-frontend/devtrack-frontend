@@ -257,7 +257,11 @@ function InterviewsPage() {
       </main>
 
       {isCreateModalOpen && (
-        <Modal title="Create Interview" onClose={() => setIsCreateModalOpen(false)}>
+        <Modal
+          title="Create Interview"
+          description="Schedule a call and keep your prep notes next to it."
+          onClose={() => setIsCreateModalOpen(false)}
+        >
           <InterviewCreateForm
             vacancies={vacancies.map(({ id, title }) => ({ id, title }))}
             error={createError}
