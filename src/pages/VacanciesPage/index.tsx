@@ -304,7 +304,11 @@ function VacanciesPage() {
       {!isBoard && <Pagination page={page} totalPages={totalPages} onPageChange={setPage} />}
 
       {isCreateModalOpen && (
-        <Modal onClose={() => setIsCreateModalOpen(false)} title="Create Vacancy">
+        <Modal
+          onClose={() => setIsCreateModalOpen(false)}
+          title="Create Vacancy"
+          description="Add a job you applied to or plan to apply to."
+        >
           <VacancyForm
             companies={companies}
             onSubmit={handleCreateVacancy}
@@ -316,7 +320,11 @@ function VacanciesPage() {
       )}
 
       {selectedVacancy && (
-        <Modal onClose={handleCloseModal} title="Edit Vacancy">
+        <Modal
+          onClose={handleCloseModal}
+          title="Edit Vacancy"
+          description="Update details or move it to another stage."
+        >
           <VacancyForm
             initialValues={{
               title: selectedVacancy.title,
