@@ -67,7 +67,7 @@
   font-size: var(--font-size-xs);
 }
 
-@media (max-width: 640px) {
+@include respond-down(sm) {
   .resumes-overview {
     align-items: flex-start;
     flex-wrap: wrap;
