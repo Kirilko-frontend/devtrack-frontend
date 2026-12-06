@@ -1,3 +1,5 @@
+import { LoaderCircle } from 'lucide-react';
+
 import Button from '../Button';
 
 import styles from './styles.module.scss';
@@ -33,7 +35,10 @@ function ActionButtons({
         type="submit"
         variant="accent"
         disabled={isSubmitDisabled || isSubmitting}
+        aria-busy={isSubmitting || undefined}
       >
+        {isSubmitting && <LoaderCircle className={styles['actions-button__spinner']} size={16} />}
+
         {isSubmitting ? submittingText : submitText}
       </Button>
     </div>
