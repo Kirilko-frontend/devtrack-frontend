@@ -1,6 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import type { DragEvent, KeyboardEvent } from 'react';
-import { CalendarDays, ExternalLink, GripVertical, Pencil, Trash2 } from 'lucide-react';
+import {
+  ArrowRightLeft,
+  CalendarDays,
+  ExternalLink,
+  GripVertical,
+  Pencil,
+  Trash2,
+} from 'lucide-react';
 import clsx from 'clsx';
 
 import { vacancyStatuses, type Vacancy, type VacancyStatus } from '@/types/vacancy';
@@ -226,6 +233,25 @@ function VacancyBoard({ vacancies, onEditVacancy, onDeleteVacancy, onStatusChang
                       )}
                     </div>
                   )}
+
+                  {/* Touch screens can't drag cards: a native picker moves them instead. */}
+                  <label className={styles['vacancy-board__card-move']}>
+                    <ArrowRightLeft size={13} aria-hidden="true" />
+                    <span>Move to…</span>
+                    <select
+                      value={vacancy.status}
+                      aria-label={`Move ${vacancy.title} to another status`}
+                      onChange={(event) =>
+                        onStatusChange(vacancy, event.target.value as VacancyStatus)
+                      }
+                    >
+                      {vacancyStatuses.map((option) => (
+                        <option key={option} value={option}>
+                          {statusLabels[option]}
+                        </option>
+                      ))}
+                    </select>
+                  </label>
                 </li>
               ))}
             </ul>
