@@ -2,8 +2,6 @@ import type { ReactNode } from 'react';
 
 import { Logo } from '@/shared/ui';
 
-import { formImg } from './config';
-
 import styles from './styles.module.scss';
 
 interface IAuthLayoutProps {
@@ -15,8 +13,6 @@ function AuthLayout({ children }: IAuthLayoutProps) {
     <div className={`${styles['auth-layout']} auth`}>
       <div className={styles['auth-layout__wrapper']}>
         <div className={styles['auth-layout__image']}>
-          <img src={formImg} alt="" />
-
           <div className={styles['auth-layout__brand']}>
             <Logo size={48} variant="intro" className={styles['auth-layout__logo']} />
 
