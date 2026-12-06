@@ -123,3 +123,100 @@
     transform: translateY(0.375rem);
   }
 }
+
+// Phone: every row becomes a card. The first column is the card title,
+// the rest are "Label ...... value" lines (labels come from data-label).
+@include respond-down(sm) {
+  .table__wrapper {
+    overflow: visible;
+
+    border: 0;
+    background: none;
+  }
+
+  .table,
+  .table__body,
+  .table__row,
+  .table__cell {
+    display: block;
+  }
+
+  .table colgroup,
+  .table__head {
+    display: none;
+  }
+
+  .table__body {
+    display: flex;
+    flex-direction: column;
+    gap: 0.625rem;
+  }
+
+  .table__body .table__row {
+    padding: 0.875rem 1rem;
+
+    border: 0.0625rem solid var(--border-subtle);
+    border-radius: var(--radius-lg);
+
+    background-color: rgb(var(--color-surface-2), 0.6);
+
+    &:not(:last-child) {
+      border-bottom: 0.0625rem solid var(--border-subtle);
+    }
+
+    &:hover .table__cell:first-child {
+      box-shadow: none;
+    }
+  }
+
+  .table__cell {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+
+    min-height: 2rem;
+    padding: 0.25rem 0;
+
+    text-align: right;
+
+    &::before {
+      content: attr(data-label);
+
+      flex-shrink: 0;
+
+      color: rgb(var(--color-muted));
+
+      font-size: var(--font-size-xs);
+      font-weight: var(--font-weight-medium);
+      text-align: left;
+    }
+
+    // Columns without a header (row actions) have nothing to label.
+    &[data-label='']::before {
+      content: none;
+    }
+
+    &[data-label=''] {
+      justify-content: flex-end;
+    }
+  }
+
+  .table__cell:first-child {
+    display: block;
+
+    margin-bottom: 0.375rem;
+    padding: 0 0 0.625rem;
+
+    border-bottom: 0.0625rem solid var(--border-subtle);
+
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-semibold);
+    text-align: left;
+    white-space: normal;
+
+    &::before {
+      content: none;
+    }
+  }
+}

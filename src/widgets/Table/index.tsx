@@ -44,7 +44,11 @@ function Table<T>({ columns, data, getRowKey, onRowClick }: IProps<T>) {
               onClick={onRowClick ? () => onRowClick(item) : undefined}
             >
               {columns.map((column) => (
-                <td className={styles['table__cell']} key={String(column.key)}>
+                <td
+                  className={styles['table__cell']}
+                  key={String(column.key)}
+                  data-label={column.label}
+                >
                   {column.render ? column.render(item) : String(item[column.key] ?? '—')}
                 </td>
               ))}
