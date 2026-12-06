@@ -13,7 +13,7 @@ import {
 
 import useAuth from '@/app/providers/useAuth';
 import { authService } from '@/services';
-import { Dropdown, type DropdownItem } from '@/shared/ui';
+import { Dropdown, Logo, type DropdownItem } from '@/shared/ui';
 import { getErrorMessage, notify, requestCreate } from '@/shared/utils';
 
 import CommandPalette from '../CommandPalette';
@@ -116,9 +116,16 @@ function TopBar() {
 
   return (
     <header className={styles['topbar']}>
+      {/* Phones have no Sidebar, so the brand moves here. */}
+      <span className={styles['topbar__brand']}>
+        <Logo size={28} />
+        <span className={styles['topbar__brand-name']}>DevTrack</span>
+      </span>
+
       <button
         type="button"
         className={styles['topbar__search']}
+        aria-label="Search or jump to"
         onClick={() => setIsPaletteOpen(true)}
       >
         <Search size={16} className={styles['topbar__search-icon']} aria-hidden="true" />
@@ -136,7 +143,7 @@ function TopBar() {
           trigger={
             <>
               <Plus size={16} aria-hidden="true" />
-              New
+              <span className={styles['topbar__new-text']}>New</span>
             </>
           }
           items={createItems}
