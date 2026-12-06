@@ -127,3 +127,30 @@
     transform: translateY(0.5rem);
   }
 }
+
+// Tablet and phone (2 x 2 grid): vertical divider only between columns, horizontal between rows.
+@include respond-down(md) {
+  .stat-segment {
+    padding: 0.875rem 1rem;
+
+    & + &::before {
+      content: none;
+    }
+
+    &:nth-child(2n) {
+      border-left: 0.0625rem solid var(--border-subtle);
+    }
+
+    &:nth-child(n + 3) {
+      border-top: 0.0625rem solid var(--border-subtle);
+    }
+  }
+
+  // Half-width cells: the label needs the header row, so the trend badge moves down
+  // next to the value (top = padding + header icon + gap, centered on the value line).
+  .stat-segment__change {
+    position: absolute;
+    top: 3.5rem;
+    right: 1rem;
+  }
+}

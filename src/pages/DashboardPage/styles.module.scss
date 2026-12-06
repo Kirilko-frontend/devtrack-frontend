@@ -53,3 +53,26 @@
     transform: translateY(1rem);
   }
 }
+
+// Tablet and phone: one column of tiles in reading order, the page scrolls instead of the tiles.
+@include respond-down(md) {
+  .dashboard-page {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    gap: 0.75rem;
+
+    height: auto;
+    overflow: visible;
+  }
+
+  .dashboard-page__tile--funnel,
+  .dashboard-page__tile--chart,
+  .dashboard-page__tile--interviews,
+  .dashboard-page__tile--vacancies {
+    grid-column: 1 / -1;
+  }
+
+  .dashboard-page__tile--chart {
+    height: 18rem;
+  }
+}

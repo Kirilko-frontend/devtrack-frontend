@@ -200,3 +200,31 @@
     transform: scaleX(0);
   }
 }
+
+// Phone: summary moves under the stages as one row of three numbers.
+@include respond-down(sm) {
+  .funnel {
+    height: auto;
+    padding: 1.125rem;
+  }
+
+  .funnel__body {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1rem;
+  }
+
+  .funnel__stage {
+    grid-template-columns: 5.5rem minmax(0, 1fr) 2.75rem 1.5rem;
+    gap: 0.5rem;
+  }
+
+  .funnel__summary {
+    flex-direction: row;
+    justify-content: space-between;
+
+    padding: 0.875rem 0 0;
+
+    border-top: 0.0625rem solid var(--border-subtle);
+    border-left: 0;
+  }
+}
