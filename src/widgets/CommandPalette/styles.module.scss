@@ -257,3 +257,19 @@
     opacity: 0;
   }
 }
+
+// Phone: near the top (the on-screen keyboard takes the bottom half), no keyboard hints.
+@include respond-down(sm) {
+  .palette {
+    padding: calc(0.75rem + env(safe-area-inset-top)) 0.75rem 0.75rem;
+  }
+
+  .palette__dialog {
+    max-height: 60dvh;
+  }
+
+  .palette__footer,
+  .palette__item-enter {
+    display: none;
+  }
+}
