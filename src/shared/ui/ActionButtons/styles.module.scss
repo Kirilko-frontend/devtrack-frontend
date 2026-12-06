@@ -18,6 +18,29 @@
   height: 2.5rem;
 }
 
+// Phone: two equal buttons across the sheet, easier to hit with a thumb, pinned to the
+// sheet's bottom edge while the fields scroll. Negative bottom = Modal's sheet padding.
+@include respond-down(sm) {
+  .actions-buttons {
+    position: sticky;
+    bottom: calc(-1.25rem - env(safe-area-inset-bottom));
+    z-index: 1;
+
+    padding-bottom: calc(1.25rem + env(safe-area-inset-bottom));
+    margin-bottom: calc(-1.25rem - env(safe-area-inset-bottom));
+
+    background-color: rgb(var(--color-surface-2));
+  }
+
+  .actions-button__cancel,
+  .actions-button__submit {
+    flex: 1;
+
+    min-width: 0;
+    height: 2.875rem;
+  }
+}
+
 .actions-button__spinner {
   flex-shrink: 0;
 
