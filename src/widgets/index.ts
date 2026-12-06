@@ -7,6 +7,7 @@ import VacancyForm from './VacancyForm';
 import Header from './Header';
 import PasswordResetForm from './PasswordResetForm';
 import CommandPalette from './CommandPalette';
+import BottomNav from './BottomNav';
 
 export {
   AuthForm,
@@ -18,4 +19,5 @@ export {
   Header,
   PasswordResetForm,
   CommandPalette,
+  BottomNav,
 };

@@ -11,3 +11,26 @@
   display: flex;
   gap: 1rem;
 }
+
+// Phone: search on its own row, controls share the row below.
+@include respond-down(sm) {
+  .vacancy-fiters {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0.5rem;
+  }
+
+  .vacancy-fiters__search {
+    width: 100%;
+    height: auto;
+  }
+
+  .vacancy-fiters__actions {
+    gap: 0.5rem;
+
+    > :not(:last-child) {
+      flex: 1;
+      min-width: 0;
+    }
+  }
+}

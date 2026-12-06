@@ -225,13 +225,63 @@
   white-space: nowrap;
 }
 
-@media (max-width: 640px) {
-  .topbar__search-text,
-  .topbar__search-keys {
-    display: none;
+.topbar__brand {
+  display: none;
+}
+
+// Phone: brand on the left, icon-only search and "+" on the right.
+@include respond-down(sm) {
+  .topbar {
+    gap: 0.5rem;
+
+    min-height: 3.25rem;
+    padding: 0.375rem 0.375rem 0.375rem 0.625rem;
+  }
+
+  .topbar__brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+
+    margin-right: auto;
+  }
+
+  .topbar__brand-name {
+    color: rgb(var(--color-white));
+
+    font-size: var(--font-size-md);
+    font-weight: var(--font-weight-extrabold);
+    letter-spacing: -0.01em;
   }
 
   .topbar__search {
-    width: auto;
+    justify-content: center;
+
+    width: 2.375rem;
+    height: 2.375rem;
+    padding: 0;
+
+    color: rgb(var(--color-white), 0.8);
+  }
+
+  .topbar__search-text,
+  .topbar__search-keys,
+  .topbar__new-text {
+    display: none;
+  }
+
+  .topbar__new {
+    justify-content: center;
+
+    width: 2.375rem;
+    padding: 0;
+  }
+
+  .topbar__account {
+    padding-right: 0.1875rem;
+  }
+
+  .topbar__account-chevron {
+    display: none;
   }
 }

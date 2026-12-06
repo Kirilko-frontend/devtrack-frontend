@@ -223,3 +223,33 @@
 .upcoming-interviews__empty-icon {
   color: rgb(var(--color-accent));
 }
+
+// Tablet and phone: the tile grows with its content (the page scrolls), items wrap tighter.
+@include respond-down(md) {
+  .upcoming-interviews {
+    height: auto;
+    padding: 1.125rem;
+  }
+
+  .upcoming-interviews__list {
+    gap: 0.625rem;
+
+    overflow: visible;
+  }
+
+  .upcoming-interviews__item {
+    gap: 0.75rem;
+  }
+
+  .upcoming-interviews__item-date-wrapper {
+    gap: 1rem;
+
+    min-width: 0;
+  }
+
+  .upcoming-interviews__type-wrapper {
+    justify-content: flex-end;
+
+    width: auto;
+  }
+}

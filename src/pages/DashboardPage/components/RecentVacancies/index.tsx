@@ -51,6 +51,7 @@ function RecentVacancies({ vacancies }: IProps) {
             options={vacancyStatusOptions}
             onChange={setStatusFilter}
             placeholder="Status"
+            className={styles['recent-vacancies__select']}
           />
 
           <Select
@@ -58,6 +59,7 @@ function RecentVacancies({ vacancies }: IProps) {
             options={vacancySortOptions}
             onChange={setSort}
             placeholder="Sort by"
+            className={styles['recent-vacancies__select']}
           />
         </div>
       </div>

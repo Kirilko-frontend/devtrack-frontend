@@ -223,15 +223,13 @@ function VacancyForm({
         </p>
       )}
 
-      <div className={styles['vacancy-form__wide']}>
-        <ActionButtons
-          onCancel={onCancel}
-          isSubmitting={isSubmitting}
-          isSubmitDisabled={isSubmitDisabled}
-          submitText={isEditing ? 'Save Changes' : 'Create Vacancy'}
-          submittingText={isEditing ? 'Saving Changes...' : 'Creating Vacancy...'}
-        />
-      </div>
+      <ActionButtons
+        onCancel={onCancel}
+        isSubmitting={isSubmitting}
+        isSubmitDisabled={isSubmitDisabled}
+        submitText={isEditing ? 'Save Changes' : 'Create Vacancy'}
+        submittingText={isEditing ? 'Saving Changes...' : 'Creating Vacancy...'}
+      />
     </form>
   );
 }

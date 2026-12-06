@@ -42,3 +42,17 @@
   border-color: rgb(var(--color-accent), 0.25);
   background-color: rgb(var(--color-accent), 0.08);
 }
+
+@include respond-down(md) {
+  .resumes-page,
+  .resumes-page__main {
+    gap: 0.75rem;
+
+    height: auto;
+    overflow: visible;
+  }
+
+  .resumes-page__main {
+    padding: 0;
+  }
+}

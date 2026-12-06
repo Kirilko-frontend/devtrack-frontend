@@ -198,3 +198,12 @@
     transform: translateX(-0.75rem);
   }
 }
+
+// Wide single-column layouts (large phones, landscape): square cells would get huge,
+// so the height is capped and the cells just get wider.
+@include respond-down(sm) {
+  .mini-calendar__day {
+    aspect-ratio: auto;
+    height: 2.5rem;
+  }
+}

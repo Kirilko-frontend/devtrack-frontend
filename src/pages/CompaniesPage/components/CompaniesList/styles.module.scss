@@ -22,7 +22,8 @@
 .companies-list__grid {
   display: grid;
 
-  grid-template-columns: repeat(auto-fill, minmax(28rem, 1fr));
+  // min(): a 28rem track would overflow narrow screens.
+  grid-template-columns: repeat(auto-fill, minmax(min(28rem, 100%), 1fr));
   gap: 2.1rem;
 
   width: 100%;
@@ -56,5 +57,24 @@
     &:hover {
       background-color: rgba(var(--color-white), 0.35);
     }
+  }
+}
+
+@include respond-down(md) {
+  .companies-list {
+    height: auto;
+    overflow: visible;
+  }
+
+  .companies-list__title {
+    font-size: var(--font-size-lg);
+  }
+
+  .companies-list__grid {
+    gap: 0.75rem;
+
+    padding: 0.25rem 0 0;
+
+    overflow: visible;
   }
 }

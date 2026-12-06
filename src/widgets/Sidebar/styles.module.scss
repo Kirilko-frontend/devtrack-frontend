@@ -191,7 +191,7 @@ $collapsed-width: 5.5rem;
 }
 
 // Collapsed: icons only, labels appear as tooltips on hover.
-.sidebar__wrapper--collapsed {
+@mixin sidebar-collapsed {
   width: $collapsed-width;
 
   .sidebar__link-label,
@@ -245,6 +245,26 @@ $collapsed-width: 5.5rem;
       opacity: 1;
       transform: translate(0, -50%);
     }
+  }
+}
+
+.sidebar__wrapper--collapsed {
+  @include sidebar-collapsed;
+}
+
+// Tablet: not enough width for labels, always icons only (the saved state is ignored).
+// Phone: BottomNav takes over navigation.
+.sidebar__wrapper {
+  @include respond-down(md) {
+    @include sidebar-collapsed;
+
+    .sidebar__toggle {
+      display: none;
+    }
+  }
+
+  @include respond-down(sm) {
+    display: none;
   }
 }
 
