@@ -147,6 +147,17 @@ docker build -t devtrack-web --build-arg VITE_API_URL=http://localhost:3000 .
 
 The first rule proxies API calls through the frontend domain, so the auth cookie is first-party and is not blocked by browsers. The second rule makes client-side routing work on page refresh.
 
+## SEO
+
+Only the sign-in pages are public, so SEO covers them and keeps the private app out of search:
+
+- `index.html`: default title, description, Open Graph / Twitter tags with `public/og-image.png` (1200×630), icons and `manifest.webmanifest`. Link previews (Telegram, LinkedIn, X) read these, since scrapers don't run JS.
+- `PageMeta` (`src/shared/ui/PageMeta`): per-route title, description, canonical and `robots`. All pages behind login, `/reset-password`, `/forgot-password` and the 404 page are `noindex`.
+- `public/robots.txt` and `public/sitemap.xml` list the public pages.
+- Pages are lazy-loaded per route, so the log-in page doesn't download the dashboard charts.
+
+The production URL is hard-coded for absolute links. When the domain changes, update it in `src/shared/ui/PageMeta/config.ts`, `index.html`, `public/robots.txt` and `public/sitemap.xml`.
+
 ## Project status
 
 Actively developed. Planned: notification manager, more dashboard analytics.
