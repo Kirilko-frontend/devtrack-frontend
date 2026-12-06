@@ -1,7 +1,7 @@
 import { Outlet } from 'react-router-dom';
 
 import { PageTransition } from '@/shared/ui';
-import { Sidebar, TopBar } from '@/widgets';
+import { BottomNav, Sidebar, TopBar } from '@/widgets';
 
 import styles from './styles.module.scss';
 
@@ -19,6 +19,8 @@ function AppLayout() {
           </PageTransition>
         </main>
       </div>
+
+      <BottomNav />
     </div>
   );
 }
