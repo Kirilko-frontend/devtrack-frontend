@@ -81,9 +81,16 @@
   }
 }
 
-@media (max-width: 640px) {
+@include respond-down(sm) {
   .header {
-    align-items: flex-start;
-    flex-wrap: wrap;
+    padding: 1rem 1.125rem;
+  }
+
+  .header__title {
+    font-size: var(--font-size-lg);
+  }
+
+  .header__subtitle {
+    font-size: var(--font-size-xs);
   }
 }
