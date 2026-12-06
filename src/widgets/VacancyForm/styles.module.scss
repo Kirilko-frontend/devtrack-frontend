@@ -4,6 +4,17 @@
   gap: 1.25rem 1rem;
 
   width: 100%;
+
+  // ActionButtons footer spans both columns; kept unwrapped so it can stick in the sheet.
+  > :last-child {
+    grid-column: 1 / -1;
+  }
+}
+
+@include respond-down(sm) {
+  .vacancy-form {
+    grid-template-columns: minmax(0, 1fr);
+  }
 }
 
 .vacancy-form__wide {

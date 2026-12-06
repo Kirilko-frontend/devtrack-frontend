@@ -19,7 +19,7 @@
   font-size: var(--font-size-sm);
 }
 
-@media (max-width: 640px) {
+@include respond-down(sm) {
   .interview-create-form__row {
     grid-template-columns: minmax(0, 1fr);
   }
