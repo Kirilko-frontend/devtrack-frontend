@@ -1,0 +1,13 @@
+# Only the sign-in pages are public; the app itself is behind authentication.
+User-agent: *
+Allow: /login
+Allow: /register
+Disallow: /dashboard
+Disallow: /companies
+Disallow: /vacancies
+Disallow: /interviews
+Disallow: /resumes
+Disallow: /reset-password
+Disallow: /api/
+
+Sitemap: https://devtrack-frontend-e0ru.onrender.com/sitemap.xml
