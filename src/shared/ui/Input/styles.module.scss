@@ -87,6 +87,12 @@
     box-shadow: var(--focus-ring);
   }
 
+  // Set by forms via aria-invalid, so screen readers and styles share one flag.
+  &[aria-invalid='true'],
+  &[aria-invalid='true']:hover:not(:disabled) {
+    border-color: rgb(var(--color-danger), 0.6);
+  }
+
   // Autofill keeps the dark style instead of the browser's yellow/white.
   &:-webkit-autofill {
     -webkit-text-fill-color: rgb(var(--color-white));
@@ -101,6 +107,21 @@
   &:disabled {
     cursor: not-allowed;
     opacity: 0.5;
+  }
+
+  // Native date/time pickers: light calendar icon and popup on the dark surface.
+  &[type^='date'],
+  &[type='time'] {
+    // The datetime editor is ~2px taller than text; pin it to the text input height.
+    height: 3.125rem;
+
+    color-scheme: dark;
+  }
+
+  // Empty date fields show the format mask; make it look like a placeholder.
+  &[type^='date'][value='']:not(:focus)::-webkit-datetime-edit {
+    color: rgb(var(--color-muted));
+    font-weight: var(--font-weight-light);
   }
 
   &::-webkit-search-cancel-button,
