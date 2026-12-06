@@ -2,7 +2,7 @@ import { useState, type FormEvent } from 'react';
 
 import type { CreateCompanyData } from '@/types/company';
 
-import { ActionButtons, Input } from '@/shared/ui';
+import { ActionButtons, FormField, Input } from '@/shared/ui';
 
 import styles from './styles.module.scss';
 
@@ -39,20 +39,22 @@ function CompanyCreateForm({ error, onCancel, onSubmit }: IProps) {
   };
 
   return (
-    <form className={styles['company-create-form']} onSubmit={handleSubmit}>
-      <div className={styles['company-create-form__field']}>
-        <label htmlFor="company-name">Company Name</label>
+    <form className={styles['company-create-form']} onSubmit={handleSubmit} noValidate>
+      <FormField label="Company name" htmlFor="company-name" isRequired>
         <Input
           id="company-name"
           value={name}
           onChange={(event) => setName(event.target.value)}
-          placeholder="Enter company name"
+          placeholder="Acme Inc."
           disabled={isSubmitting}
         />
-      </div>
+      </FormField>
 
-      <div className={styles['company-create-form__field']}>
-        <label htmlFor="company-website">Company Website</label>
+      <FormField
+        label="Website"
+        htmlFor="company-website"
+        hint="Optional. Opens from the company card."
+      >
         <Input
           id="company-website"
           type="url"
@@ -61,7 +63,7 @@ function CompanyCreateForm({ error, onCancel, onSubmit }: IProps) {
           placeholder="https://example.com"
           disabled={isSubmitting}
         />
-      </div>
+      </FormField>
 
       {error && (
         <p className={styles['company-create-form__error']} role="alert">

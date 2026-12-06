@@ -137,7 +137,12 @@ function CompaniesPage() {
         />
       )}
       {isCreateModalOpen && (
-        <Modal title="Create Company" onClose={() => setIsCreateModalOpen(false)}>
+        <Modal
+          title="Create Company"
+          description="Companies group your vacancies and interviews."
+          size="sm"
+          onClose={() => setIsCreateModalOpen(false)}
+        >
           <CompanyCreateForm
             error={createError}
             onCancel={() => setIsCreateModalOpen(false)}
@@ -146,7 +151,7 @@ function CompaniesPage() {
         </Modal>
       )}
       {selectedCompany && (
-        <Modal title="Edit Company" onClose={() => setSelectedCompany(null)}>
+        <Modal title="Edit Company" size="sm" onClose={() => setSelectedCompany(null)}>
           <CompanyEdit
             company={selectedCompany}
             onSubmit={handleUpdateCompany}
