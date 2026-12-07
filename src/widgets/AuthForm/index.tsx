@@ -96,10 +96,13 @@ function AuthForm({ type }: IProps) {
       return;
     }
 
+    // Mobile keyboards often add a trailing space after autocomplete
+    const email = form.email.trim();
+
     try {
       if (isRegister) {
         await authService.register({
-          email: form.email,
+          email,
           password: form.password,
         });
 
@@ -110,7 +113,7 @@ function AuthForm({ type }: IProps) {
         return;
       }
 
-      await login(form.email, form.password);
+      await login(email, form.password);
 
       resetForm();
       navigate('/');
@@ -133,6 +136,10 @@ function AuthForm({ type }: IProps) {
         <Input
           placeholder="Enter your email"
           type="email"
+          autoComplete="email"
+          autoCapitalize="none"
+          autoCorrect="off"
+          spellCheck={false}
           value={form.email}
           error={errors.email}
           onChange={(e) => handleChange('email', e.target.value)}
@@ -141,6 +148,7 @@ function AuthForm({ type }: IProps) {
         <Input
           placeholder="Enter your password"
           type="password"
+          autoComplete={isRegister ? 'new-password' : 'current-password'}
           value={form.password}
           error={errors.password}
           onChange={(e) => handleChange('password', e.target.value)}
