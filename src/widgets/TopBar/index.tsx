@@ -17,6 +17,7 @@ import { Dropdown, Logo, type DropdownItem } from '@/shared/ui';
 import { getErrorMessage, notify, requestCreate } from '@/shared/utils';
 
 import CommandPalette from '../CommandPalette';
+import LanguageSwitcher from '../LanguageSwitcher';
 
 import styles from './styles.module.scss';
 
@@ -137,6 +138,8 @@ function TopBar() {
       </button>
 
       <div className={styles['topbar__actions']}>
+        <LanguageSwitcher />
+
         <Dropdown
           triggerLabel="Create new"
           triggerClassName={styles['topbar__new']}
