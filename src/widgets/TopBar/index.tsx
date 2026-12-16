@@ -13,6 +13,7 @@ import {
 
 import useAuth from '@/app/providers/useAuth';
 import { authService } from '@/services';
+import { FEATURES } from '@/shared/constants/features';
 import { Dropdown, Logo, type DropdownItem } from '@/shared/ui';
 import { getErrorMessage, notify, requestCreate } from '@/shared/utils';
 
@@ -138,7 +139,8 @@ function TopBar() {
       </button>
 
       <div className={styles['topbar__actions']}>
-        <LanguageSwitcher />
+        {/* Hidden in production until translations are ready. */}
+        {FEATURES.i18n && <LanguageSwitcher />}
 
         <Dropdown
           triggerLabel="Create new"
