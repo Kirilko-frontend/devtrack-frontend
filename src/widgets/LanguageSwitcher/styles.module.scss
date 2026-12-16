@@ -1,0 +1,61 @@
+// Same segmented look as the vacancies ViewToggle, sized to the TopBar buttons.
+.language-switcher {
+  display: flex;
+  gap: 0.125rem;
+
+  height: 2.375rem;
+  padding: 0.1875rem;
+
+  border: 0.0625rem solid var(--border-subtle);
+  border-radius: var(--radius-md);
+
+  background-color: rgb(var(--color-surface-1), 0.6);
+}
+
+.language-switcher__button {
+  @include flex-center;
+
+  min-width: 2rem;
+  padding: 0 0.5rem;
+
+  border: 0.0625rem solid transparent;
+  border-radius: var(--radius-sm);
+
+  color: rgb(var(--color-muted));
+
+  font-size: var(--font-size-xs);
+  font-weight: var(--font-weight-semibold);
+  letter-spacing: 0.04em;
+
+  transition:
+    color var(--duration-base) var(--ease-out),
+    background-color var(--duration-base) var(--ease-out),
+    border-color var(--duration-base) var(--ease-out);
+
+  &:hover {
+    color: rgb(var(--color-white));
+  }
+
+  &:focus-visible {
+    outline: none;
+    box-shadow: var(--focus-ring);
+  }
+}
+
+.language-switcher__button--active {
+  border-color: rgb(var(--color-accent), 0.35);
+
+  background-color: rgb(var(--color-accent), 0.14);
+  color: rgb(var(--color-accent));
+
+  &:hover {
+    color: rgb(var(--color-accent));
+  }
+}
+
+// Phones: the TopBar is already tight, the switcher will get its own place later.
+@include respond-down(sm) {
+  .language-switcher {
+    display: none;
+  }
+}

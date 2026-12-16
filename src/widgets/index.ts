@@ -8,6 +8,7 @@ import Header from './Header';
 import PasswordResetForm from './PasswordResetForm';
 import CommandPalette from './CommandPalette';
 import BottomNav from './BottomNav';
+import LanguageSwitcher from './LanguageSwitcher';
 
 export {
   AuthForm,
@@ -20,4 +21,5 @@ export {
   PasswordResetForm,
   CommandPalette,
   BottomNav,
+  LanguageSwitcher,
 };
